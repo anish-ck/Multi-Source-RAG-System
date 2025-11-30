@@ -1,0 +1,49 @@
+# Environment-specific configurations
+
+# Development Environment
+development:
+  gcp:
+    project_id: "cognel-dev"
+    region: "us-central1"
+    bucket: "cognel-rag-bucket-dev"
+  
+  logging:
+    level: "DEBUG"
+  
+  ui:
+    streamlit:
+      debug_mode: true
+
+# Production Environment
+production:
+  gcp:
+    project_id: "cognel"
+    region: "us-central1"
+    bucket: "cognel-rag-bucket"
+  
+  logging:
+    level: "INFO"
+  
+  security:
+    auth:
+      required: true
+  
+  monitoring:
+    cloud_logging:
+      enabled: true
+    cloud_monitoring:
+      enabled: true
+
+# Testing Environment
+testing:
+  gcp:
+    project_id: "cognel-test"
+    region: "us-central1"
+    bucket: "cognel-rag-bucket-test"
+  
+  logging:
+    level: "DEBUG"
+  
+  retrieval:
+    multi_vector:
+      default_k: 2  # Faster for tests

@@ -1,0 +1,26 @@
+name: vertex-rag
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - google-cloud-aiplatform
+      - langchain==0.3.7
+      - langchain-core==0.3.15
+      - langchain-google-vertexai
+      - langchain-text-splitters
+      - langchain-community
+      - "unstructured[pdf]"
+      - pypdf
+      - pydantic
+      - lxml
+      - pillow
+      - matplotlib
+      - opencv-python
+      - tiktoken
+      - ipython
+      - jupyter
+      - notebook
+      - ipykernel

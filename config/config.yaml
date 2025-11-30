@@ -1,0 +1,222 @@
+# Advanced Multi-Source RAG Configuration
+
+# GCP Configuration
+gcp:
+  project_id: "cognel"
+  region: "us-central1"
+  bucket: "cognel-rag-bucket"
+
+# Vertex AI Configuration
+vertex_ai:
+  # Vector Search
+  vector_search:
+    index_id: "7047370355765149696"
+    endpoint_id: "4440956051889586176"
+  
+  # Embedding Model
+  embedding:
+    model: "text-embedding-005"
+    dimensions: 768
+    task_type: "RETRIEVAL_DOCUMENT"
+    batch_size: 100
+  
+  # Generation Model
+  generation:
+    model: "gemini-2.0-flash"
+    temperature: 0.0
+    max_output_tokens: 2048
+    top_p: 0.95
+    top_k: 40
+
+# Firestore Configuration
+firestore:
+  database: "(default)"
+  collection: "rag_documents"
+  batch_size: 500
+
+# BigQuery Configuration
+bigquery:
+  dataset: "rag_dataset"
+  location: "us-central1"
+
+# Data Ingestion Settings
+ingestion:
+  # PDF Processing
+  pdf:
+    extract_images: true
+    extract_tables: true
+    strategy: "hi_res"
+    ocr_languages: ["eng"]
+  
+  # CSV Processing
+  csv:
+    encoding: "utf-8"
+    delimiter: ","
+    content_column: "content"
+    metadata_columns: ["source", "date", "category"]
+  
+  # Web Scraping
+  web:
+    timeout: 30
+    max_concurrent: 5
+    user_agent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"
+    extract_links: true
+    follow_sitemap: true
+
+# Processing Settings
+processing:
+  # Text Chunking
+  chunking:
+    chunk_size: 10000
+    chunk_overlap: 1000
+    encoding_name: "cl100k_base"
+  
+  # Summarization
+  summarization:
+    max_concurrency: 5
+    text_max_length: 1000
+    image_max_length: 500
+    prompt_template: "Summarize the following content concisely:\n\n{content}"
+
+# Retrieval Settings
+retrieval:
+  # Multi-Vector Retriever
+  multi_vector:
+    id_key: "doc_id"
+    default_k: 4
+    search_type: "similarity"
+  
+  # Re-ranking
+  reranking:
+    enabled: true
+    method: "hybrid"  # Options: rrf, gemini, hybrid
+    rrf_k: 60
+    rrf_weight: 0.3
+    gemini_weight: 0.7
+    top_k: 10
+  
+  # Query Routing
+  query_routing:
+    enabled: true
+    default_strategy: "vector"
+    adaptive_learning: true
+    history_size: 100
+
+# Generation Settings
+generation:
+  # RAG Chain
+  rag:
+    use_citations: true
+    citation_format: "inline"  # Options: inline, footnote, endnote
+    max_context_length: 8000
+    streaming: false
+  
+  # Prompt Templates
+  prompts:
+    default: |
+      You are a financial analyst tasked with providing investment advice.
+      You will be given a mix of text, tables, and image(s) usually of charts or graphs.
+      Use this information to provide investment advice related to the user's question.
+      
+      IMPORTANT: Always cite your sources by mentioning specific document elements.
+      
+      User-provided question: {question}
+      
+      Text and / or tables:
+      {formatted_texts}
+    
+    citation: |
+      You are a financial analyst tasked with providing investment advice.
+      You will be given a mix of text, tables, and image(s) usually of charts or graphs.
+      Use this information to provide investment advice related to the user's question.
+      
+      CRITICAL: You MUST cite your sources for every claim using this format:
+      - For text/tables: [Source: Text/Table N]
+      - For images/charts: [Source: Chart/Figure N]
+      
+      User-provided question: {question}
+      
+      Text and / or tables:
+      {formatted_texts}
+
+# UI Settings
+ui:
+  streamlit:
+    page_title: "Multi-Source RAG"
+    page_icon: "🔍"
+    layout: "wide"
+    theme:
+      primary_color: "#1f77b4"
+      background_color: "#ffffff"
+      secondary_background_color: "#f0f2f6"
+    
+    # Upload Settings
+    upload:
+      max_file_size: 200  # MB
+      allowed_types: ["pdf", "csv", "txt"]
+      max_files: 10
+    
+    # Display Settings
+    display:
+      show_sources: true
+      show_routing_info: true
+      max_source_preview: 500
+      max_images_display: 3
+
+# Logging Configuration
+logging:
+  level: "INFO"  # Options: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/rag_system.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+
+# Performance Settings
+performance:
+  # Caching
+  cache:
+    enabled: true
+    ttl: 3600  # seconds
+    max_size: 1000
+  
+  # Batch Processing
+  batch:
+    enabled: true
+    size: 100
+    timeout: 300  # seconds
+  
+  # Concurrent Processing
+  concurrency:
+    max_workers: 10
+    thread_pool_size: 20
+
+# Security Settings
+security:
+  # Authentication
+  auth:
+    required: false
+    provider: "google"  # Options: google, firebase, custom
+  
+  # Data Privacy
+  privacy:
+    pii_detection: false
+    data_retention_days: 90
+    anonymize_logs: false
+
+# Monitoring & Observability
+monitoring:
+  # Cloud Logging
+  cloud_logging:
+    enabled: true
+    project_id: "cognel"
+  
+  # Cloud Monitoring
+  cloud_monitoring:
+    enabled: true
+    project_id: "cognel"
+  
+  # Metrics
+  metrics:
+    track_latency: true
+    track_cost: true
+    track_quality: true
