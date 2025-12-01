@@ -193,6 +193,18 @@ Do not include any numbers that are not mentioned in the image."""
         ])
         return msg.content
     
+    def summarize(self, image_b64_list: List[str]) -> List[str]:
+        """
+        Generate summaries for a list of base64-encoded images.
+        
+        Args:
+            image_b64_list: List of base64 encoded image strings
+            
+        Returns:
+            List of text summaries
+        """
+        return [self.summarize_image(img) for img in image_b64_list]
+    
     def summarize_images_from_directory(
         self, 
         directory_path: str,

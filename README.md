@@ -2,6 +2,14 @@
 
 Enterprise-grade Retrieval Augmented Generation (RAG) system built with Google Cloud Vertex AI, supporting multimodal document processing (PDF, CSV, BigQuery, Web) with intelligent multi-retriever architecture.
 
+## 📸 Screenshots
+
+### Main Interface
+![Main Interface](assets/01.png)
+
+### Chat Interface with Sources
+![Chat Interface](assets/02.png)
+
 ## 🚀 Features
 
 ### Multi-Source Data Ingestion
