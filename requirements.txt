@@ -1,0 +1,39 @@
+# Google Cloud Services
+google-cloud-aiplatform>=1.38.0
+google-cloud-firestore>=2.14.0
+google-cloud-storage>=2.14.0
+google-auth>=2.26.0
+
+# Document Processing
+pypdf>=3.17.0
+python-docx>=1.1.0
+beautifulsoup4>=4.12.0
+requests>=2.31.0
+pandas>=2.1.0
+
+# Text Processing
+langchain>=0.1.0
+langchain-google-vertexai>=0.1.0
+sentence-transformers>=2.2.2
+spacy>=3.7.0
+nltk>=3.8.1
+
+# Vector Operations
+numpy>=1.24.0
+faiss-cpu>=1.7.4
+
+# Graph Processing (for knowledge graph retrieval)
+networkx>=3.2.0
+
+# Web Framework
+streamlit>=1.29.0
+streamlit-extras>=0.3.0
+
+# Utilities
+python-dotenv>=1.0.0
+pydantic>=2.5.0
+tqdm>=4.66.0
+tenacity>=8.2.3
+
+# Web Scraping
+selenium>=4.16.0
